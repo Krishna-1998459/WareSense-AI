@@ -1,0 +1,30 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Sensitive credentials
+.env
+
+# Local databases
+*.db
+*.sqlite3
+
+# Machine learning models
+*.pkl
+*.joblib
+
+# Testing
+.pytest_cache/
+.coverage
+
+# Development tools
+.vscode/
+
+# Logs
+logs/
+*.log
