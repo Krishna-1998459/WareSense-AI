@@ -1,4 +1,3 @@
-
 from datetime import datetime, timezone
 
 from fastapi import FastAPI, HTTPException
@@ -8,7 +7,7 @@ from app.core.config import settings
 from app.database.connection import engine
 
 # Import warehouse management API routers
-from app.routes import products, warehouses, inventory
+from app.routes import products, warehouses, inventory, intelligence
 
 
 app = FastAPI(
@@ -31,6 +30,9 @@ app.include_router(warehouses.router)
 
 # Register Inventory API
 app.include_router(inventory.router)
+
+# Register AI Intelligence API
+app.include_router(intelligence.router)
 
 
 @app.get("/", tags=["System"])
@@ -79,9 +81,6 @@ def capabilities():
             "Machine Learning Demand Forecasting",
             "Predictive Stockout Detection",
             "Smart Warehouse Redistribution",
-            "Supplier Reliability Intelligence",
-            "Inventory Anomaly Detection",
-            "What-If Disruption Simulation",
             "AI Warehouse Copilot",
             "Explainable Decision Intelligence"
         ]
